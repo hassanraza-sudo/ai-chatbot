@@ -1,0 +1,128 @@
+{
+  "name": "Webhook AI Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "chat",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [-144, 48],
+      "id": "b2bdca66-aca5-4df3-9ebf-b93bf6263b76",
+      "name": "Webhook",
+      "webhookId": "ca67ade4-df1c-40c0-a408-77ad8fbee796"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "models/gemini-3-flash-preview"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{$json.body.message}}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [64, 48],
+      "id": "de298d50-14ca-422c-9033-24fc8a662abb",
+      "name": "Message a model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "71rRBIThs9EJTl6N",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fca83686-dde3-433c-b2b3-3d5cf31cbcd1",
+              "name": "reply",
+              "value": "={{$json.content.parts[0].text}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [416, 48],
+      "id": "e4027b6b-917a-40c1-80a6-6923f2f7239d",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [688, 48],
+      "id": "a6c8d779-35ad-45bf-83f9-ce5fa0ecedeb",
+      "name": "Respond to Webhook1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Message a model1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "8e57ff06-9e76-4906-97de-a5d52b07bd4f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8bda899c7441a05d3592b2e34fe096b080413da13abef037b3a5ca964dd6c893"
+  },
+  "nodeGroups": [],
+  "id": "xkaGDc3BJyrXIpWV",
+  "tags": []
+}
