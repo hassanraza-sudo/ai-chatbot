@@ -772,8 +772,6 @@ You can modify and extend it for your own projects.
 Give the repository a ⭐ on GitHub!
 
 ````
-
-```text
 https://github.com/hassanraza-sudo/ai-chatbot.git
 ````
 
